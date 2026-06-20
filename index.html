@@ -4,15 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What Was Between Us? — Ren</title>
+<meta name="description" content="A lyrical novel landing page with an immersive rotating book, seasonal skies, and elegant storytelling." />
+<meta property="og:title" content="What Was Between Us? — Ren" />
+<meta property="og:description" content="A lyrical novel landing page with an immersive rotating book, seasonal skies, and elegant storytelling." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --bg:#060810;
+  --surface:#0f1525;
+  --text:#FFF8F0;
+  --muted:rgba(255,248,240,.55);
+  --accent:#C9A86A;
+  --accent-strong:#E8D4A8;
+  --border:rgba(255,248,240,.12);
+  --shadow:0 20px 60px rgba(0,0,0,.28);
+  --radius:100px;
+  --font-base:'Inter',sans-serif;
+  --font-display:'Cormorant Garamond',serif;
+}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{background:#060810;color:#FFF8F0;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 ::selection{background:rgba(201,168,106,.2)}
 
+body{background:var(--bg);color:var(--text);font-family:var(--font-base);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
 #pcanv{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 #land{position:fixed;bottom:0;left:0;right:0;height:38vh;min-height:200px;z-index:1;pointer-events:none}
@@ -21,19 +40,21 @@ img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:22px 52px;background:linear-gradient(180deg,rgba(6,8,16,.82) 0%,rgba(6,8,16,.55) 60%,transparent 100%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(max-width:600px){.nav{padding:16px 20px}}
-.nav-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;letter-spacing:.01em}
-.nav-cta{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.24em;color:#C9A86A;border:1px solid rgba(201,168,106,.36);padding:9px 22px;border-radius:100px;transition:all .3s}
-.nav-cta:hover{background:rgba(201,168,106,.1);border-color:#C9A86A}
-#sbadge{position:fixed;right:22px;bottom:28px;z-index:100;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,248,240,.38);transition:all .8s}
+.nav-logo{font-family:var(--font-display),serif;font-style:italic;font-size:20px;letter-spacing:.01em;color:var(--text)}
+.nav-cta{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.24em;color:var(--bg);background:linear-gradient(180deg,var(--accent-strong),var(--accent));padding:11px 24px;border-radius:100px;box-shadow:0 16px 35px rgba(201,168,106,.22);transition:transform .25s,box-shadow .25s,background .25s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(201,168,106,.32);background:linear-gradient(180deg,#f3db9c,#c9a86a)}
+#sbadge{position:fixed;right:22px;bottom:28px;z-index:100;font-size:9px;font-weight:500;text-transform:uppercase;letter-spacing:.3em;color:rgba(255,248,240,.58);transition:all .8s}
 main{position:relative;z-index:10}
 
 /* HERO */
 #hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:100px 24px 80px;text-align:center}
-.book-scene{perspective:1100px;cursor:grab;user-select:none;touch-action:none;margin-bottom:50px;position:relative}
+.book-scene{perspective:1100px;cursor:grab;user-select:none;touch-action:pan-y;-ms-touch-action:pan-y;margin-bottom:50px;position:relative}
 .book-scene::before{content:'';position:absolute;inset:-60px;background:radial-gradient(ellipse 60% 55% at 50% 55%,rgba(201,168,106,.12),transparent 70%);pointer-events:none;z-index:-1}
+@media(max-width:860px){.book-scene{touch-action:auto;-ms-touch-action:auto}}
 .book-scene::after{content:'';position:absolute;left:10%;right:10%;bottom:-30px;height:60px;background:radial-gradient(ellipse,rgba(0,0,0,.85),transparent 75%);pointer-events:none;z-index:-1}
 .book-scene:active{cursor:grabbing}
-.book-inner{width:240px;height:360px;position:relative;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-30deg)}
+.book-inner{width:240px;height:360px;position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-30deg)) scale(var(--s,1));will-change:transform;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,1,.3,1);opacity:0}
+.book-scene:hover .book-inner{--s:1.04}
 .face{position:absolute;overflow:hidden;backface-visibility:hidden}
 /* Front & back: pushed forward/back by half the spine thickness (24px) */
 .ff{width:240px;height:360px;top:0;left:0;transform:translateZ(24px);background:#0f1525}
@@ -79,11 +100,12 @@ main{position:relative;z-index:10}
 /* Bottom edge: pivots on the bottom edge (y=360) shared with front/back */
 .fbot{width:240px;height:48px;position:absolute;left:0;top:312px;transform-origin:center bottom;transform:rotateX(-90deg) translateY(24px);background:#ddd0b8}
 
-.hero-ey{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.42em;color:#C9A86A;margin-bottom:16px}
-.hero-ti{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;margin-bottom:10px}
-.hero-jp{font-size:13px;font-weight:300;letter-spacing:.12em;color:rgba(255,248,240,.5);margin-bottom:40px}
-.hero-btn{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;background:linear-gradient(180deg,#E8D4A8,#C9A86A);color:#18110A;padding:15px 42px;border-radius:100px;box-shadow:0 8px 40px rgba(201,168,106,.28);transition:all .3s}
-.hero-btn:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.hero-ey{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.42em;color:var(--accent);margin-bottom:16px}
+.hero-ti{font-family:var(--font-display),serif;font-style:italic;font-weight:300;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;margin-bottom:12px}
+.hero-subtitle{font-size:1rem;font-weight:400;line-height:1.7;max-width:680px;margin:0 auto 34px;color:var(--muted);opacity:.86}
+.hero-jp{font-size:13px;font-weight:300;letter-spacing:.12em;color:rgba(255,248,240,.55);margin-bottom:40px}
+.hero-btn{display:inline-block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.2em;background:linear-gradient(180deg,var(--accent-strong),var(--accent));color:var(--bg);padding:15px 42px;border-radius:100px;box-shadow:0 12px 48px rgba(201,168,106,.28);transition:transform .25s,box-shadow .25s,filter .25s}
+.hero-btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 18px 54px rgba(201,168,106,.34)}
 
 /* POEM */
 #poem{padding:0 24px}
@@ -119,9 +141,9 @@ main{position:relative;z-index:10}
 #rev{padding:clamp(80px,12vh,130px) clamp(24px,5vw,70px);max-width:1200px;margin:0 auto;text-align:center}
 .sec-ey{font-size:9.5px;font-weight:600;text-transform:uppercase;letter-spacing:.38em;color:#C9A86A;margin-bottom:50px;display:block}
 .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;text-align:left}
-.rc{padding:34px 28px;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rc{padding:34px 28px;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease;background:rgba(10,13,24,.92);border:1px solid rgba(255,248,240,.06);box-shadow:var(--shadow);border-radius:24px}
 .rc.show{opacity:1;transform:none}
-.r-stars{font-size:12px;color:#C9A86A;margin-bottom:16px;letter-spacing:.06em}
+.r-stars{font-size:12px;color:var(--accent);margin-bottom:16px;letter-spacing:.06em}
 .r-txt{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:1.12rem;line-height:1.74;color:rgba(255,248,240,.88);margin-bottom:20px}
 .r-auth{font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:#C9A86A;opacity:.8}
 .r-loc{font-size:10px;color:rgba(255,248,240,.36);margin-top:3px}
@@ -181,8 +203,8 @@ footer a{color:#C9A86A}footer p+p{margin-top:8px}
 <section id="hero">
   <div class="book-scene" id="bs">
     <div class="book-inner" id="bi">
-      <div class="face ff"><img id="iF" src="" alt="Front"></div>
-      <div class="face fb"><img id="iB" src="" alt="Back"></div>
+      <div class="face ff"><img id="iF" src="" alt="What Was Between Us? front cover"></div>
+      <div class="face fb"><img id="iB" src="" alt="What Was Between Us? back cover"></div>
       <div class="face fs">
         <div class="sp-line l"></div><div class="sp-line r"></div>
         <span class="s-auth">Dinesh Senthilkumar</span>
@@ -195,6 +217,7 @@ footer a{color:#C9A86A}footer p+p{margin-top:8px}
   <div>
     <p class="hero-ey">A Novel by Ren</p>
     <h1 class="hero-ti">What Was Between Us?</h1>
+    <p class="hero-subtitle">A quiet, aching story of one name left unsaid and the moments between two hearts that never spoke.</p>
     <p class="hero-jp">私たちの間にあったもの</p>
     <a class="hero-btn" href="https://store.pothi.com/book/dinesh-senthilkumar-what-was-between-us/" target="_blank" rel="noopener">Order Now — ₹514</a>
   </div>
@@ -222,7 +245,7 @@ footer a{color:#C9A86A}footer p+p{margin-top:8px}
 <section>
 <div id="det">
   <div class="cv-wrap">
-    <img id="iC" src="" alt="What Was Between Us?"><div class="cv-glow"></div>
+    <img id="iC" src="" alt="What Was Between Us? book cover"><div class="cv-glow"></div>
   </div>
   <div class="glass" style="padding:clamp(28px,4vw,48px)">
     <p class="lbl">The Novel</p>
@@ -255,7 +278,7 @@ footer a{color:#C9A86A}footer p+p{margin-top:8px}
 <section>
 <div id="aut">
   <div class="ap-wrap">
-    <img id="iA" src="" alt="Dinesh Senthilkumar">
+    <img id="iA" src="" alt="Portrait of Dinesh Senthilkumar">
   </div>
   <div>
     <p class="lbl">The Author</p>
@@ -836,16 +859,40 @@ addEventListener('scroll',()=>{
 (function(){
   const sc=document.getElementById('bs'),bi=document.getElementById('bi');
   let rX=4,rY=-30,drag=false,lx=0,ly=0,spinning=false,sRAF;
-  const setR=(x,y)=>bi.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;
-  bi.style.cssText='opacity:0;transition:opacity 1.2s ease,transform 1.7s cubic-bezier(.16,1,.3,1);transform:rotateX(10deg) rotateY(72deg) scale(0.84)';
-  setTimeout(()=>{bi.style.opacity='1';setR(rX,rY);setTimeout(()=>{bi.style.transition='none';startSpin()},1750)},300);
-  function startSpin(){clearTimeout(window.__st);window.__st=setTimeout(()=>{spinning=true;(function sp(){if(spinning&&!drag){rY+=.2;setR(rX,rY)}if(spinning)sRAF=requestAnimationFrame(sp)})()},3200)}
+  const setR=(x,y)=>{bi.style.setProperty('--rx',x+'deg');bi.style.setProperty('--ry',y+'deg')};
+  bi.style.cssText='opacity:0;transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.16,1,.3,1);';
+  bi.style.setProperty('--s','0.88');
+  setTimeout(()=>{bi.style.opacity='1';setR(rX,rY);bi.style.setProperty('--s','1');bi.style.transition='none';startSpin()},300);
+  function startSpin(){spinning=true;(function sp(){if(spinning&&!drag){rY+=.2;setR(rX,rY)}if(spinning)sRAF=requestAnimationFrame(sp)})()}
   sc.addEventListener('mousedown',e=>{drag=true;spinning=false;cancelAnimationFrame(sRAF);lx=e.clientX;ly=e.clientY;e.preventDefault()},{passive:false});
   addEventListener('mousemove',e=>{if(!drag)return;rY+=(e.clientX-lx)*.55;rX-=(e.clientY-ly)*.38;rX=Math.max(-55,Math.min(55,rX));lx=e.clientX;ly=e.clientY;setR(rX,rY)});
   addEventListener('mouseup',()=>{if(drag){drag=false;startSpin()}});
-  sc.addEventListener('touchstart',e=>{spinning=false;cancelAnimationFrame(sRAF);lx=e.touches[0].clientX;ly=e.touches[0].clientY},{passive:true});
-  sc.addEventListener('touchmove',e=>{rY+=(e.touches[0].clientX-lx)*.55;rX-=(e.touches[0].clientY-ly)*.38;rX=Math.max(-55,Math.min(55,rX));lx=e.touches[0].clientX;ly=e.touches[0].clientY;setR(rX,rY)},{passive:true});
-  sc.addEventListener('touchend',startSpin);
+  sc.addEventListener('touchstart',e=>{
+    if(window.innerWidth <= 860) return;
+    spinning=false;cancelAnimationFrame(sRAF);lx=e.touches[0].clientX;ly=e.touches[0].clientY;drag=false
+  },{passive:true});
+  sc.addEventListener('touchmove',e=>{
+    if(window.innerWidth <= 860) return;
+    const dx=e.touches[0].clientX-lx;
+    const dy=e.touches[0].clientY-ly;
+    if(!drag){
+      if(Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 20){
+        drag = true;
+        cancelAnimationFrame(sRAF);
+      } else if(Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 20){
+        return;
+      }
+    }
+    if(!drag) return;
+    e.preventDefault();
+    rY += dx * .55;
+    rX -= dy * .38;
+    rX = Math.max(-55, Math.min(55, rX));
+    lx = e.touches[0].clientX;
+    ly = e.touches[0].clientY;
+    setR(rX, rY);
+  },{passive:false});
+  sc.addEventListener('touchend',()=>{if(drag){drag=false;startSpin()}});
 })();
 
 /* ══ REVEALS ══ */
